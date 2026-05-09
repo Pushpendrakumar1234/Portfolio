@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
 import { Mail, Phone, MapPin, Send, Linkedin, CheckCircle2 } from "lucide-react";
+import type { FormEvent } from "react";
 import { useState } from "react";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
     
