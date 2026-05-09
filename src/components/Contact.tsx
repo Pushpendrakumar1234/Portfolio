@@ -5,6 +5,7 @@ import { useState } from "react";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const formEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -14,11 +15,15 @@ export default function Contact() {
     const data = new FormData(form);
     
     try {
-      const response = await fetch("https://formspree.io/f/mvgzvywq", {
+      if (!formEndpoint) {
+        throw new Error("Missing VITE_FORMSPREE_ENDPOINT");
+      }
+
+      const response = await fetch(formEndpoint, {
         method: "POST",
         body: data,
         headers: {
-          'Accept': 'application/json'
+          "Accept": "application/json",
         }
       });
       
